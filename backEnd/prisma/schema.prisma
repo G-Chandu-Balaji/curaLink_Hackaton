@@ -1,0 +1,33 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Patient {
+  id        Int      @id @default(autoincrement())
+  name      String
+  bio       String?
+  interests String[]
+  location  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Researcher {
+  id                  Int      @id @default(autoincrement())
+  name                String
+  bio                 String?
+  credentials         String?
+  institution         String?
+  specialties         String[]
+  interests           String[]
+  orcid               String?   // ORCID ID (optional)
+  researchGateProfile String?   // ResearchGate profile URL
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
